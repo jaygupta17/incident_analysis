@@ -16,8 +16,8 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 Clone the repository and set up the environment:
 
 ```
-git clone <repo-url>
-cd encraft
+git clone https://github.com/jaygupta17/incident_analysis.git
+cd incident_analysis
 uv sync
 ```
 

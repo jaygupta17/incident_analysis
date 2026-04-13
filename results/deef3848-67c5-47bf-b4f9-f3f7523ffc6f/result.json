@@ -1,0 +1,105 @@
+{
+  "incidents": [
+    {
+      "incident_id": 1,
+      "organization": "Google",
+      "timestamp_start": "01:03",
+      "timestamp_end": "02:27",
+      "what_happened": "Global App Engine outage for 8 hours triggered by increased load on routers, which escalated into a cascading failure during standard recovery efforts.",
+      "contributing_factors": [
+        "increased load on routers",
+        "standard restart playbook caused cascading failure"
+      ],
+      "what_went_right": [
+        "SRE team quickly attempted standard recovery procedure"
+      ],
+      "what_went_wrong": [
+        "standard recovery procedure resulted in a cascading failure across multiple data centers"
+      ],
+      "lessons_learned": [
+        "quick fixes do not prevent recurring issues; long-term programs for fundamental changes are necessary"
+      ],
+      "actionable_suggestions": [
+        "increase traffic router capacity",
+        "develop a dedicated program for long-term architectural improvements"
+      ],
+      "severity": "high",
+      "confidence": 0.95
+    },
+    {
+      "incident_id": 2,
+      "organization": "Stitch Fix",
+      "timestamp_start": "08:22",
+      "timestamp_end": "10:37",
+      "what_happened": "Series of intermittent outages over several weeks caused by excessive contention on a shared database.",
+      "contributing_factors": [
+        "applications contended on common tables",
+        "scalability was limited by total database connections",
+        "lack of service isolation allowed one app to take down the company"
+      ],
+      "what_went_right": [
+        "correctly identified the shared database as the bottleneck and source of instability"
+      ],
+      "what_went_wrong": [
+        "system architecture relied on a shared database, creating a single point of failure"
+      ],
+      "lessons_learned": [
+        "shared databases lead to cascading impact across multiple services"
+      ],
+      "actionable_suggestions": [
+        "focus on identifying and fixing expensive queries",
+        "use a connection concentrator for database connections",
+        "allocate 25% of engineering efforts to a long-term stability and scalability program"
+      ],
+      "severity": "high",
+      "confidence": 0.95
+    },
+    {
+      "incident_id": 3,
+      "organization": "WeWork",
+      "timestamp_start": "11:15",
+      "timestamp_end": "12:34",
+      "what_happened": "Users experienced login issues due to microservices having inconsistent views of user permissions.",
+      "contributing_factors": [
+        "microservices architecture",
+        "inconsistent data representation across services",
+        "complexity of system interactions",
+        "lack of graceful degradation or automated repair"
+      ],
+      "what_went_right": [
+        "successfully diagnosed that the root cause was inconsistent service views"
+      ],
+      "what_went_wrong": [
+        "system lacked automated mechanisms to detect and repair service disagreements"
+      ],
+      "lessons_learned": [
+        "simple system interactions become increasingly complex and convoluted over time"
+      ],
+      "actionable_suggestions": [
+        "implement automated repair mechanisms",
+        "improve graceful degradation handling when services disagree"
+      ],
+      "severity": "medium",
+      "confidence": 0.9
+    }
+  ],
+  "id": "deef3848-67c5-47bf-b4f9-f3f7523ffc6f",
+  "filename": "n-dAVgIpJHo",
+  "google_id": null,
+  "source": "yt",
+  "model": "models/gemini-3.1-flash-lite-preview",
+  "media_resolution": "MEDIA_RESOLUTION_LOW",
+  "metadata": {},
+  "field_labels": {
+    "organization": "Organization",
+    "what_happened": "What Happened",
+    "contributing_factors": "Contributing Factors",
+    "what_went_right": "What Went Right",
+    "what_went_wrong": "What Went Wrong",
+    "lessons_learned": "Lessons Learned",
+    "actionable_suggestions": "Actionable Suggestions",
+    "severity": "Severity",
+    "confidence": "Confidence"
+  },
+  "created_at": "2026-04-13 10:15:20"
+}
