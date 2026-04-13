@@ -1,0 +1,100 @@
+{
+  "incidents": [
+    {
+      "incident_id": 1,
+      "organization": "Google",
+      "timestamp_start": "10:07",
+      "timestamp_end": "11:13",
+      "what_happened": "App Engine was down globally for eight hours due to load on routers.",
+      "contributing_factors": [
+        "increased load on routers in one data center",
+        "flawed standard playbook for restarting router layer",
+        "cascading failure of all data centers"
+      ],
+      "what_went_right": [
+        "SRE team followed the standard playbook"
+      ],
+      "what_went_wrong": [
+        "standard playbook failed to work as expected for load-related failure",
+        "resulted in a 8-hour global outage"
+      ],
+      "lessons_learned": [
+        "standard playbooks may fail in new load conditions"
+      ],
+      "actionable_suggestions": [
+        "increase traffic routing capacity",
+        "initiate a 'reliability fixit' program to address fundamental operational changes"
+      ],
+      "severity": "high",
+      "confidence": 0.95
+    },
+    {
+      "incident_id": 2,
+      "organization": "Stitch Fix",
+      "timestamp_start": "08:37",
+      "timestamp_end": "10:37",
+      "what_happened": "A series of outages occurred in October and November 2016, with more than half related to a shared database.",
+      "contributing_factors": [
+        "applications contending on common tables",
+        "scalability limited by database connections",
+        "single application could take down the entire company"
+      ],
+      "what_went_right": [],
+      "what_went_wrong": [
+        "shared database became a single point of failure"
+      ],
+      "lessons_learned": [
+        "shared database architecture creates systemic risks"
+      ],
+      "actionable_suggestions": [
+        "extract services from the shared database",
+        "implement a connection concentrator",
+        "start a long-term stability and scalability program"
+      ],
+      "severity": "high",
+      "confidence": 0.9
+    },
+    {
+      "incident_id": 3,
+      "organization": "WeWork",
+      "timestamp_start": "11:21",
+      "timestamp_end": "13:01",
+      "what_happened": "A subset of members were unable to log in to the system.",
+      "contributing_factors": [
+        "inconsistent representations of member access permissions across different services",
+        "complex and convoluted system interactions",
+        "lack of graceful degradation or automated repair"
+      ],
+      "what_went_right": [],
+      "what_went_wrong": [
+        "inconsistent service views leading to login failures"
+      ],
+      "lessons_learned": [
+        "microservices architecture requires consistent data representation"
+      ],
+      "actionable_suggestions": [
+        "identify, understand, and prioritize fixing the root cause of inconsistent state"
+      ],
+      "severity": "medium",
+      "confidence": 0.85
+    }
+  ],
+  "id": "25a83d78-9060-47e5-b959-85272fea9109",
+  "filename": "n-dAVgIpJHo",
+  "google_id": null,
+  "source": "yt",
+  "model": "models/gemini-3.1-flash-lite-preview",
+  "media_resolution": "MEDIA_RESOLUTION_LOW",
+  "metadata": {},
+  "field_labels": {
+    "organization": "Organization",
+    "what_happened": "What Happened",
+    "contributing_factors": "Contributing Factors",
+    "what_went_right": "What Went Right",
+    "what_went_wrong": "What Went Wrong",
+    "lessons_learned": "Lessons Learned",
+    "actionable_suggestions": "Actionable Suggestions",
+    "severity": "Severity",
+    "confidence": "Confidence"
+  }
+}

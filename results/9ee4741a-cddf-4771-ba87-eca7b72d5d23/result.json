@@ -1,0 +1,116 @@
+{
+  "incidents": [
+    {
+      "incident_id": 1,
+      "organization": "Google",
+      "timestamp_start": "01:06",
+      "timestamp_end": "03:01",
+      "what_happened": "Global App Engine outage lasting 8 hours due to an increase in traffic load that triggered a cascading failure.",
+      "contributing_factors": [
+        "Increased load on traffic routers",
+        "Failed standard SRE playbook execution",
+        "Cascading failure between data centers"
+      ],
+      "what_went_right": [
+        "SRE team executed standard playbook",
+        "Transparent public post-mortem shared"
+      ],
+      "what_went_wrong": [
+        "Standard global router restart failed to mitigate the specific load-related issue",
+        "Cascading effect took down multiple data centers"
+      ],
+      "lessons_learned": [
+        "Operational playbooks need to be adaptable to specific failure modes",
+        "Fundamental changes to operational architecture are necessary to prevent cascading failures"
+      ],
+      "actionable_suggestions": [
+        "Increase routing capacity",
+        "Spin up long-term programs to address fundamental operational changes"
+      ],
+      "severity": "high",
+      "confidence": 0.95
+    },
+    {
+      "incident_id": 2,
+      "organization": "Stitch Fix",
+      "timestamp_start": "08:22",
+      "timestamp_end": "11:13",
+      "what_happened": "Frequent outages over a six-week period due to shared database pressure and technical debt.",
+      "contributing_factors": [
+        "Shared database architecture",
+        "Applications contending on common database tables",
+        "Scalability limited by database connection counts",
+        "Single application failure impacting the entire company"
+      ],
+      "what_went_right": [
+        "Conducted a 'Reliability Fixit' to address technical debt",
+        "Timeboxed investigation into reliability themes",
+        "Transparent prioritization of fixes"
+      ],
+      "what_went_wrong": [
+        "Reliance on a single shared database created a bottleneck and single point of failure"
+      ],
+      "lessons_learned": [
+        "Quality and reliability are business concerns, not just engineering tasks",
+        "Expensive database queries can destabilize entire systems"
+      ],
+      "actionable_suggestions": [
+        "Use a connection concentrator for database access",
+        "Log, eliminate, and rewrite expensive queries",
+        "Invest in a long-term stability and scalability program"
+      ],
+      "severity": "medium",
+      "confidence": 0.9
+    },
+    {
+      "incident_id": 3,
+      "organization": "WeWork",
+      "timestamp_start": "11:14",
+      "timestamp_end": "13:01",
+      "what_happened": "Intermittent login issues for members across a global platform.",
+      "contributing_factors": [
+        "Inconsistent data representations across microservices",
+        "Complex and convoluted system interactions",
+        "Lack of graceful degradation",
+        "Lack of automated repair mechanisms"
+      ],
+      "what_went_right": [
+        "Utilized a structured post-incident playbook to identify and prioritize fixes"
+      ],
+      "what_went_wrong": [
+        "Microservices architecture lacked unified data consistency",
+        "System lacked resilience to service disagreements"
+      ],
+      "lessons_learned": [
+        "Complex interactions in microservices require robust automated repair",
+        "Systems should be designed to handle service disagreements gracefully"
+      ],
+      "actionable_suggestions": [
+        "Implement automated repair mechanisms",
+        "Incorporate graceful degradation strategies",
+        "Standardize data representations across microservices"
+      ],
+      "severity": "medium",
+      "confidence": 0.85
+    }
+  ],
+  "id": "9ee4741a-cddf-4771-ba87-eca7b72d5d23",
+  "filename": "n-dAVgIpJHo",
+  "google_id": null,
+  "source": "yt",
+  "model": "models/gemini-3.1-flash-lite-preview",
+  "media_resolution": "MEDIA_RESOLUTION_LOW",
+  "metadata": {},
+  "field_labels": {
+    "organization": "Organization",
+    "what_happened": "What Happened",
+    "contributing_factors": "Contributing Factors",
+    "what_went_right": "What Went Right",
+    "what_went_wrong": "What Went Wrong",
+    "lessons_learned": "Lessons Learned",
+    "actionable_suggestions": "Actionable Suggestions",
+    "severity": "Severity",
+    "confidence": "Confidence"
+  },
+  "created_at": "2026-04-13 10:03:44"
+}

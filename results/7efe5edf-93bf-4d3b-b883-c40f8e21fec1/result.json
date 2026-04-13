@@ -1,0 +1,108 @@
+{
+  "incidents": [
+    {
+      "incident_id": 1,
+      "organization": "Google",
+      "timestamp_start": "01:03",
+      "timestamp_end": "03:02",
+      "what_happened": "Global App Engine outage lasting 8 hours due to load spikes and a cascading failure during router recovery.",
+      "contributing_factors": [
+        "increased load on data center routers",
+        "failed global restart playbook"
+      ],
+      "what_went_right": [
+        "SRE team performance during the incident"
+      ],
+      "what_went_wrong": [
+        "standard restart playbook failed",
+        "cascading failure of multiple data centers"
+      ],
+      "lessons_learned": [
+        "need to increase traffic routing capacity",
+        "need for a structured program to address technical debt"
+      ],
+      "actionable_suggestions": [
+        "increase traffic router capacity",
+        "implement a cross-functional reliability program"
+      ],
+      "severity": "high",
+      "confidence": 0.95
+    },
+    {
+      "incident_id": 2,
+      "organization": "Stitch Fix",
+      "timestamp_start": "08:22",
+      "timestamp_end": "10:37",
+      "what_happened": "Multiple service outages over several weeks caused by a shared database bottleneck.",
+      "contributing_factors": [
+        "shared database architecture",
+        "contention on common tables",
+        "scalability limits of database connections"
+      ],
+      "what_went_right": [
+        "successful migration of services out of the shared database"
+      ],
+      "what_went_wrong": [
+        "single-database dependency made the entire company fragile"
+      ],
+      "lessons_learned": [
+        "shared databases do not scale and risk entire system stability"
+      ],
+      "actionable_suggestions": [
+        "focus on logging and reducing expensive queries",
+        "use a connection concentrator for database access",
+        "dedicate 25% of engineering effort to services migration"
+      ],
+      "severity": "medium",
+      "confidence": 0.9
+    },
+    {
+      "incident_id": 3,
+      "organization": "WeWork",
+      "timestamp_start": "11:15",
+      "timestamp_end": "13:01",
+      "what_happened": "Users experienced login failures due to inconsistent permission representations across microservices.",
+      "contributing_factors": [
+        "microservices architecture complexity",
+        "inconsistent data representation across services"
+      ],
+      "what_went_right": [
+        "identification of root cause inconsistency"
+      ],
+      "what_went_wrong": [
+        "lack of automated repair mechanisms",
+        "system interactions became too complex and convoluted"
+      ],
+      "lessons_learned": [
+        "need for consistent data representations in distributed systems",
+        "need for automated repair systems"
+      ],
+      "actionable_suggestions": [
+        "implement a standard 'Definition of Done'",
+        "introduce feature gates",
+        "increase focus on monitoring"
+      ],
+      "severity": "medium",
+      "confidence": 0.85
+    }
+  ],
+  "id": "7efe5edf-93bf-4d3b-b883-c40f8e21fec1",
+  "filename": "n-dAVgIpJHo",
+  "google_id": null,
+  "source": "yt",
+  "model": "models/gemini-3.1-flash-lite-preview",
+  "media_resolution": "MEDIA_RESOLUTION_LOW",
+  "metadata": {},
+  "field_labels": {
+    "organization": "Organization",
+    "what_happened": "What Happened",
+    "contributing_factors": "Contributing Factors",
+    "what_went_right": "What Went Right",
+    "what_went_wrong": "What Went Wrong",
+    "lessons_learned": "Lessons Learned",
+    "actionable_suggestions": "Actionable Suggestions",
+    "severity": "Severity",
+    "confidence": "Confidence"
+  },
+  "created_at": "2026-04-13 10:07:08"
+}
